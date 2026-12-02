@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -110,6 +109,9 @@ font-weight:700;letter-spacing:.3em;
 }
 .list li{border-bottom:1px solid var(--border);padding:12px 20px}
 .list li:last-child{border-bottom:0}
+.list.cols{display:grid;grid-template-columns:1fr 1fr}
+.list.cols li:nth-child(odd){border-right:1px solid var(--border)}
+.list.cols li:nth-last-child(-n+2){border-bottom:0}
 .badge{display:flex;align-items:center;gap:12px;min-width:0}
 .badge .hex{
 display:grid;place-items:center;width:40px;height:40px;
@@ -281,6 +283,9 @@ font-size:30px;font-weight:700;color:var(--gold);
 .panel.top{transform:none}
 .hwrap{padding:12px 20px 16px}
 main{padding:32px 20px}
+.list.cols{grid-template-columns:1fr}
+.list.cols li:nth-child(odd){border-right:0}
+.list.cols li:nth-last-child(2){border-bottom:1px solid var(--border)}
 }
 @media(prefers-reduced-motion:reduce){
 .lights{animation:none}
@@ -331,7 +336,7 @@ TURNAMEN MOBILE LEGEND SL S3
 <h2 class="glow">Mobile Legend<br><span class="gold">SL S3</span></h2>
 
 <p class="lead">
-10 tim, 2 grup, satu juara. Fase grup BO3 lalu playoff double elimination hingga Grand Final BO7. Rayakan Natal di Land of Dawn! ❄️
+8 tim, satu klasemen, satu juara. Fase liga BO3 di mana setiap tim bertemu semua lawan, lalu 4 tim teratas lanjut ke playoff double elimination hingga Grand Final BO7. Rayakan Natal di Land of Dawn! ❄️
 </p>
 
 <div class="row mt8">
@@ -342,27 +347,21 @@ TURNAMEN MOBILE LEGEND SL S3
 </section>
 
 <section class="stats">
-<div class="stat"><div class="statnum">10</div><div class="lbl">Tim</div></div>
-<div class="stat"><div class="statnum">2</div><div class="lbl">Grup</div></div>
-<div class="stat"><div class="statnum">20</div><div class="lbl">Match Grup</div></div>
-<div class="stat"><div class="statnum">14</div><div class="lbl">Match Playoff</div></div>
+<div class="stat"><div class="statnum">8</div><div class="lbl">Tim</div></div>
+<div class="stat"><div class="statnum">28</div><div class="lbl">Match Liga</div></div>
+<div class="stat"><div class="statnum">7</div><div class="lbl">Hari Liga</div></div>
+<div class="stat"><div class="statnum">6</div><div class="lbl">Match Playoff</div></div>
 </section>
 
 <section>
 <div class="sechead">
 <h3>Peserta Turnamen</h3>
-<span class="muted">10 Slot Tim</span>
+<span class="muted">8 Slot Tim</span>
 </div>
 
-<div class="grid2">
 <div class="panel">
-<div class="panelhead gold">GRUP A</div>
-<ul class="list" id="teams-a"></ul>
-</div>
-<div class="panel">
-<div class="panelhead gold">GRUP B</div>
-<ul class="list" id="teams-b"></ul>
-</div>
+<div class="panelhead gold">DAFTAR TIM</div>
+<ul class="list cols" id="teams"></ul>
 </div>
 </section>
 </div>
@@ -370,10 +369,10 @@ TURNAMEN MOBILE LEGEND SL S3
 <!-- JADWAL -->
 <div class="page" data-page="jadwal">
 <div class="pagehead">
-<p class="kicker">FASE GRUP</p>
+<p class="kicker">FASE LIGA</p>
 <h1>Jadwal</h1>
 <p class="sub">
-10 tim · 2 grup · 5 hari pertandingan. Setiap malam pukul 21:15–22:30, Waktu Sri Lanka (UTC+5:30). Tanggal pasti diumumkan saat technical meeting.
+8 tim · 1 klasemen · 7 hari pertandingan. Setiap tim bertemu semua tim lain tepat satu kali dan bermain setiap hari. Setiap malam pukul 21:15–22:30, Waktu Sri Lanka (UTC+5:30). Tanggal pasti diumumkan saat technical meeting.
 </p>
 </div>
 
@@ -383,41 +382,27 @@ TURNAMEN MOBILE LEGEND SL S3
 <!-- KLASEMEN -->
 <div class="page" data-page="klasemen">
 <div class="pagehead">
-<p class="kicker">FASE GRUP</p>
+<p class="kicker">FASE LIGA</p>
 <h1>Klasemen</h1>
 <p class="sub">
-Menang 3 poin. Kalah 0 poin. Empat tim teratas dari setiap grup lolos ke playoff.
+Menang 3 poin. Kalah 0 poin. Empat tim teratas lolos ke playoff.
 </p>
 </div>
 
-<div class="grid2">
 <div class="panel scroll">
-<div class="panelhead gold">GRUP A</div>
+<div class="panelhead gold">KLASEMEN LIGA</div>
 <table>
 <thead>
 <tr>
 <th>#</th><th>TIM</th><th>M</th><th>W</th><th>L</th><th>+/-</th><th>PTS</th>
 </tr>
 </thead>
-<tbody id="standings-a"></tbody>
+<tbody id="standings"></tbody>
 </table>
-</div>
-
-<div class="panel scroll">
-<div class="panelhead gold">GRUP B</div>
-<table>
-<thead>
-<tr>
-<th>#</th><th>TIM</th><th>M</th><th>W</th><th>L</th><th>+/-</th><th>PTS</th>
-</tr>
-</thead>
-<tbody id="standings-b"></tbody>
-</table>
-</div>
 </div>
 
 <p class="note">
-Keterangan: M = Main, W = Menang, L = Kalah, +/- = Selisih game, PTS = Poin. Data awal seluruh tim adalah 0 dan akan diperbarui setelah pertandingan.
+Keterangan: M = Main, W = Menang, L = Kalah, +/- = Selisih game, PTS = Poin. Data awal seluruh tim adalah 0 dan akan diperbarui setelah pertandingan. Baris yang disorot adalah zona lolos playoff (peringkat 1–4).
 </p>
 </div>
 
@@ -427,7 +412,7 @@ Keterangan: M = Main, W = Menang, L = Kalah, +/- = Selisih game, PTS = Poin. Dat
 <p class="kicker">DOUBLE ELIMINATION</p>
 <h1>Playoff</h1>
 <p class="sub">
-8 tim terbaik (4 per grup). Kalah sekali turun ke lower bracket, kalah dua kali gugur.
+4 tim terbaik klasemen liga. Kalah sekali turun ke lower bracket, kalah dua kali gugur.
 </p>
 </div>
 
@@ -440,48 +425,22 @@ Keterangan: M = Main, W = Menang, L = Kalah, +/- = Selisih game, PTS = Poin. Dat
 <div class="col">
 <div class="panel minw">
 <div class="pfhead"><span>U1 · BO3</span><span class="muted">NORMAL BAN</span></div>
-<div class="pf"><span>Juara 1 Grup A</span><span class="dash">—</span></div>
-<div class="pf"><span>Peringkat 3 Grup B</span><span class="dash">—</span></div>
+<div class="pf"><span>Peringkat 1</span><span class="dash">—</span></div>
+<div class="pf"><span>Peringkat 4</span><span class="dash">—</span></div>
 </div>
 
 <div class="panel minw">
 <div class="pfhead"><span>U2 · BO3</span><span class="muted">NORMAL BAN</span></div>
-<div class="pf"><span>Juara 2 Grup B</span><span class="dash">—</span></div>
-<div class="pf"><span>Peringkat 4 Grup A</span><span class="dash">—</span></div>
-</div>
-
-<div class="panel minw">
-<div class="pfhead"><span>U3 · BO3</span><span class="muted">NORMAL BAN</span></div>
-<div class="pf"><span>Juara 1 Grup B</span><span class="dash">—</span></div>
-<div class="pf"><span>Peringkat 3 Grup A</span><span class="dash">—</span></div>
-</div>
-
-<div class="panel minw">
-<div class="pfhead"><span>U4 · BO3</span><span class="muted">NORMAL BAN</span></div>
-<div class="pf"><span>Juara 2 Grup A</span><span class="dash">—</span></div>
-<div class="pf"><span>Peringkat 4 Grup B</span><span class="dash">—</span></div>
-</div>
-</div>
-
-<div class="col">
-<div class="panel minw">
-<div class="pfhead"><span>US1 · BO5</span><span class="gold">GLOBAL BAN</span></div>
-<div class="pf"><span>Pemenang U1</span><span class="dash">—</span></div>
-<div class="pf"><span>Pemenang U2</span><span class="dash">—</span></div>
-</div>
-
-<div class="panel minw">
-<div class="pfhead"><span>US2 · BO5</span><span class="gold">GLOBAL BAN</span></div>
-<div class="pf"><span>Pemenang U3</span><span class="dash">—</span></div>
-<div class="pf"><span>Pemenang U4</span><span class="dash">—</span></div>
+<div class="pf"><span>Peringkat 2</span><span class="dash">—</span></div>
+<div class="pf"><span>Peringkat 3</span><span class="dash">—</span></div>
 </div>
 </div>
 
 <div class="col">
 <div class="panel minw">
 <div class="pfhead"><span>UF · BO5</span><span class="gold">GLOBAL BAN</span></div>
-<div class="pf"><span>Pemenang US1</span><span class="dash">—</span></div>
-<div class="pf"><span>Pemenang US2</span><span class="dash">—</span></div>
+<div class="pf"><span>Pemenang U1</span><span class="dash">—</span></div>
+<div class="pf"><span>Pemenang U2</span><span class="dash">—</span></div>
 </div>
 </div>
 </div>
@@ -493,44 +452,16 @@ Keterangan: M = Main, W = Menang, L = Kalah, +/- = Selisih game, PTS = Poin. Dat
 
 <div class="col">
 <div class="panel minw">
-<div class="pfhead"><span>L1 · BO3</span><span class="muted">NORMAL BAN</span></div>
+<div class="pfhead"><span>L1 · BO3</span><span class="gold">GLOBAL BAN</span></div>
 <div class="pf"><span>Kalah U1</span><span class="dash">—</span></div>
 <div class="pf"><span>Kalah U2</span><span class="dash">—</span></div>
-</div>
-
-<div class="panel minw">
-<div class="pfhead"><span>L2 · BO3</span><span class="muted">NORMAL BAN</span></div>
-<div class="pf"><span>Kalah U3</span><span class="dash">—</span></div>
-<div class="pf"><span>Kalah U4</span><span class="dash">—</span></div>
-</div>
-</div>
-
-<div class="col">
-<div class="panel minw">
-<div class="pfhead"><span>L3 · BO3</span><span class="gold">GLOBAL BAN</span></div>
-<div class="pf"><span>Pemenang L1</span><span class="dash">—</span></div>
-<div class="pf"><span>Kalah US2</span><span class="dash">—</span></div>
-</div>
-
-<div class="panel minw">
-<div class="pfhead"><span>L4 · BO3</span><span class="gold">GLOBAL BAN</span></div>
-<div class="pf"><span>Pemenang L2</span><span class="dash">—</span></div>
-<div class="pf"><span>Kalah US1</span><span class="dash">—</span></div>
-</div>
-</div>
-
-<div class="col">
-<div class="panel minw">
-<div class="pfhead"><span>LS · BO3</span><span class="gold">GLOBAL BAN</span></div>
-<div class="pf"><span>Pemenang L3</span><span class="dash">—</span></div>
-<div class="pf"><span>Pemenang L4</span><span class="dash">—</span></div>
 </div>
 </div>
 
 <div class="col">
 <div class="panel minw">
 <div class="pfhead"><span>LF · BO3</span><span class="gold">GLOBAL BAN</span></div>
-<div class="pf"><span>Pemenang LS</span><span class="dash">—</span></div>
+<div class="pf"><span>Pemenang L1</span><span class="dash">—</span></div>
 <div class="pf"><span>Kalah UF</span><span class="dash">—</span></div>
 </div>
 </div>
@@ -569,16 +500,16 @@ Seluruh tim dan pemain wajib memahami serta mematuhi peraturan TURNAMEN MOBILE L
 <li><span class="rn">06</span><span class="muted">Masalah jaringan dan keterlambatan menjadi tanggung jawab tim masing-masing.</span></li>
 <li><span class="rn">07</span><span class="muted">Venue online, bebas di mana saja.</span></li>
 <li><span class="rn">08</span><span class="muted">Maksimal dispensasi keterlambatan masuk lobby 10 menit. Melewati batas waktu, lawan menang WO.</span></li>
-<li><span class="rn">09</span><span class="muted">Jika poin klasemen pada batas kelolosan imbang, diadakan rematch antara kedua tim (BO1).</span></li>
+<li><span class="rn">09</span><span class="muted">Jika poin klasemen pada batas kelolosan (peringkat 4) imbang, diadakan rematch antara kedua tim (BO1).</span></li>
 <li><span class="rn">10</span><span class="muted">Tidak ada permintaan perubahan jadwal dengan alasan apa pun. Pastikan membawa cadangan dan pemain tersedia pada jam pertandingan.</span></li>
 <li><span class="rn">11</span><span class="muted">Pembatalan pendaftaran tidak diterima. Tim tetap harus membayar biaya pendaftaran normal.</span></li>
 <li><span class="rn">12</span><span class="muted">Pergantian pemain dan nickname terakhir saat technical meeting. Setelah itu, pergantian harus dikonfirmasi kepada wasit atau panitia.</span></li>
 <li><span class="rn">13</span><span class="muted">Dilarang bermain menggunakan nickname yang berbeda dari data pendaftaran sebelum konfirmasi kepada wasit atau panitia.</span></li>
 <li><span class="rn">14</span><span class="muted">Jika jaringan tidak stabil sebelum menit 5, pertandingan dapat diulang dengan persetujuan lawan dan wasit, menggunakan draft hero yang sama persis.</span></li>
 <li><span class="rn">15</span><span class="muted">Untuk meminta pertandingan ulang, ajukan pause terlebih dahulu lalu sampaikan permintaan kepada wasit.</span></li>
-<li><span class="rn">16</span><span class="muted">Fase grup menggunakan NORMAL BAN.</span></li>
-<li><span class="rn">17</span><span class="muted">Perempat final upper bracket dan Lower Babak 1–2 menggunakan NORMAL BAN.</span></li>
-<li><span class="rn">18</span><span class="muted">Upper Semifinal, Upper Final, Lower Semifinal, Lower Final dan Grand Final menggunakan GLOBAL BAN.</span></li>
+<li><span class="rn">16</span><span class="muted">Fase liga (klasemen) menggunakan NORMAL BAN.</span></li>
+<li><span class="rn">17</span><span class="muted">Upper Bracket babak pertama (U1 dan U2) menggunakan NORMAL BAN.</span></li>
+<li><span class="rn">18</span><span class="muted">Upper Final, Lower Bracket dan Grand Final menggunakan GLOBAL BAN.</span></li>
 <li><span class="rn">19</span><span class="muted">GLOBAL BAN: hero yang sudah dipakai oleh tim sendiri maupun lawan tidak boleh digunakan kembali pada game berikutnya dalam seri yang sama.</span></li>
 <li><span class="rn">20</span><span class="muted">Keputusan wasit dan panitia mutlak.</span></li>
 </ol>
@@ -650,12 +581,10 @@ window.addEventListener('hashchange',show);
 show();
 
 
-// DATA PESERTA
-const teamsA=['A1','A2','A3','A4','A5'];
-const teamsB=['B1','B2','B3','B4','B5'];
+// DATA PESERTA (8 TIM, TANPA GRUP)
+const teams=['T1','T2','T3','T4','T5','T6','T7','T8'];
 
-function renderTeams(teams,target){
-document.getElementById(target).innerHTML=teams.map(t=>`
+document.getElementById('teams').innerHTML=teams.map(t=>`
 <li>
 <div class="badge">
 <span class="hex">${t}</span>
@@ -663,48 +592,19 @@ document.getElementById(target).innerHTML=teams.map(t=>`
 </div>
 </li>
 `).join('');
-}
-
-renderTeams(teamsA,'teams-a');
-renderTeams(teamsB,'teams-b');
 
 
-// JADWAL ROUND ROBIN
-// Setiap tim bertemu satu kali dengan semua lawan dalam grup.
-// Setiap hari 2 pertandingan per grup.
-// Setiap tim mendapat 1 kali bye.
-
+// JADWAL ROUND ROBIN 8 TIM
+// Setiap tim bertemu semua 7 lawan tepat satu kali.
+// 7 hari, setiap hari 4 pertandingan, semua tim bermain setiap hari (tanpa bye).
 const fixtures=[
-[
-['A2','A5'],
-['B2','B5'],
-['A3','A4'],
-['B3','B4']
-],
-[
-['A1','A5'],
-['B1','B5'],
-['A2','A3'],
-['B2','B3']
-],
-[
-['A1','A4'],
-['B1','B4'],
-['A5','A3'],
-['B5','B3']
-],
-[
-['A1','A3'],
-['B1','B3'],
-['A4','A2'],
-['B4','B2']
-],
-[
-['A1','A2'],
-['B1','B2'],
-['A4','A5'],
-['B4','B5']
-]
+[['T1','T8'],['T2','T7'],['T3','T6'],['T4','T5']],
+[['T1','T7'],['T8','T6'],['T2','T5'],['T3','T4']],
+[['T1','T6'],['T7','T5'],['T8','T4'],['T2','T3']],
+[['T1','T5'],['T6','T4'],['T7','T3'],['T8','T2']],
+[['T1','T4'],['T5','T3'],['T6','T2'],['T7','T8']],
+[['T1','T3'],['T4','T2'],['T5','T8'],['T6','T7']],
+[['T1','T2'],['T3','T8'],['T4','T7'],['T5','T6']]
 ];
 
 const schedule=document.getElementById('schedule-days');
@@ -720,7 +620,7 @@ schedule.innerHTML=fixtures.map((day,index)=>`
 ${day.map((match,i)=>`
 <div class="panel pad">
 <div class="meta">
-<span>G${index*4+i+1} · GRUP ${match[0][0]} · BO3</span>
+<span>M${index*4+i+1} · LIGA · BO3</span>
 <span>WASIT ${i+1}</span>
 </div>
 
@@ -745,9 +645,8 @@ ${day.map((match,i)=>`
 `).join('');
 
 
-// KLASEMEN
-function renderStandings(teams,target){
-document.getElementById(target).innerHTML=teams.map((t,i)=>`
+// KLASEMEN (SATU TABEL, TOP 4 LOLOS PLAYOFF)
+document.getElementById('standings').innerHTML=teams.map((t,i)=>`
 <tr class="${i<4?'q':''}">
 <td class="rank ${i<4?'gold':'muted'}">${i+1}</td>
 <td>
@@ -763,10 +662,6 @@ document.getElementById(target).innerHTML=teams.map((t,i)=>`
 <td class="muted cellnum">0</td>
 </tr>
 `).join('');
-}
-
-renderStandings(teamsA,'standings-a');
-renderStandings(teamsB,'standings-b');
 
 
 // ANIMASI SALJU NATAL
