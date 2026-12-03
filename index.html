@@ -168,6 +168,17 @@ text-transform:uppercase;letter-spacing:.1em;
 .btn.ghost{border:1px solid var(--border)}
 .btn.ghost:hover{background:var(--secondary)}
 
+/* ===== GAMBAR BANNER ===== */
+.hero.latar{
+background:
+linear-gradient(90deg,oklch(.14 .04 160 / .92) 30%,oklch(.14 .04 160 / .35)),
+var(--gambar) center/cover no-repeat;
+}
+.hero.latar .blob,.hero.latar .tree{display:none}
+.hero.penuh{padding:0}
+.hero.penuh>:not(.heroimg){display:none}
+.heroimg{display:block;width:100%;height:auto}
+
 /* ===== SPONSOR BERJALAN ===== */
 .sponsor{
 display:flex;align-items:stretch;margin-top:20px;
@@ -368,7 +379,7 @@ TURNAMEN MOBILE LEGEND SL S3
 <!-- BERANDA -->
 <div class="page" data-page="beranda">
 
-<section class="hero clip-cut">
+<section class="hero clip-cut" id="hero">
 <div class="blob"></div>
 <div class="tree" aria-hidden="true">🎄</div>
 <div class="heroin">
@@ -616,6 +627,34 @@ Seluruh tim dan pemain wajib memahami serta mematuhi peraturan TURNAMEN MOBILE L
 </footer>
 
 <script>
+// ==========================================================
+// GAMBAR BANNER — EDIT DI SINI
+// GAMBAR : nama file atau URL gambar
+// MODE   : 'latar' = gambar di belakang tulisan
+//          'penuh' = hanya gambar (tulisan dan tombol hilang)
+// Kalau gambar tidak ditemukan, banner lama tetap tampil.
+// ==========================================================
+const GAMBAR='https://i.ibb.co/jkJ1Cf4Y/skin.jpg';
+const MODE='latar';
+
+(function(){
+if(!GAMBAR)return;
+const hero=document.getElementById('hero');
+const img=new Image();
+img.onload=()=>{
+if(MODE==='penuh'){
+img.className='heroimg';
+img.alt='Banner Turnamen Mobile Legend SL S3';
+hero.appendChild(img);
+}else{
+hero.style.setProperty('--gambar','url("'+img.src+'")');
+}
+hero.classList.add(MODE==='penuh'?'penuh':'latar');
+};
+img.src=GAMBAR;
+})();
+
+
 // ==========================================================
 // DAFTAR SPONSOR — EDIT DI SINI
 // nama : nama sponsor
