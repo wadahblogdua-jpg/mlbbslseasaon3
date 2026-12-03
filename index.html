@@ -167,9 +167,60 @@ text-transform:uppercase;letter-spacing:.1em;
 .btn.primary{background:var(--primary);color:var(--primary-fg)}
 .btn.ghost{border:1px solid var(--border)}
 .btn.ghost:hover{background:var(--secondary)}
+
+/* ===== GAMBAR BANNER ===== */
+.hero.latar{
+background:
+linear-gradient(90deg,oklch(.14 .04 160 / .92) 30%,oklch(.14 .04 160 / .35)),
+var(--gambar) center/cover no-repeat;
+}
+.hero.latar .blob,.hero.latar .tree{display:none}
+.hero.penuh{padding:0}
+.hero.penuh>:not(.heroimg){display:none}
+.heroimg{display:block;width:100%;height:auto}
+
+/* ===== SPONSOR BERJALAN ===== */
+.sponsor{
+display:flex;align-items:stretch;margin-top:20px;
+border:1px solid var(--border);
+background:oklch(.19 .05 160 / .85);
+}
+.sponsor[hidden]{display:none}
+.splabel{
+display:flex;align-items:center;flex:none;padding:0 20px;
+border-right:1px solid var(--border);
+font-family:var(--disp);font-size:12px;font-weight:700;
+letter-spacing:.3em;color:var(--gold);
+}
+.marquee{
+flex:1;min-width:0;overflow:hidden;padding:14px 0;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.track{display:flex;width:max-content;animation:jalan 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.spgroup{display:flex;flex:none}
+.spitem{
+display:flex;align-items:center;gap:12px;flex:none;
+margin-right:16px;padding:10px 20px;
+border:1px solid var(--border);background:var(--secondary);
+}
+.splogo{
+display:grid;place-items:center;width:96px;height:48px;flex:none;
+background:#fff;color:#14241c;overflow:hidden;
+font-family:var(--disp);font-size:18px;font-weight:800;
+}
+.splogo img{width:100%;height:100%;object-fit:contain;padding:4px}
+.spname{
+font-family:var(--disp);font-size:14px;font-weight:700;
+text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;
+}
+/* bergerak dari KIRI ke KANAN */
+@keyframes jalan{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
 .stats{
 display:grid;grid-template-columns:repeat(4,1fr);
-border:1px solid var(--border);margin-top:64px;
+border:1px solid var(--border);margin-top:20px;
 }
 .stat{padding:24px;border-right:1px solid var(--border)}
 .stat:last-child{border-right:0}
@@ -286,10 +337,15 @@ main{padding:32px 20px}
 .list.cols{grid-template-columns:1fr}
 .list.cols li:nth-child(odd){border-right:0}
 .list.cols li:nth-last-child(2){border-bottom:1px solid var(--border)}
+.sponsor{flex-direction:column}
+.splabel{justify-content:center;padding:10px;border-right:0;border-bottom:1px solid var(--border)}
+.marquee{flex:none;width:100%}
 }
 @media(prefers-reduced-motion:reduce){
 .lights{animation:none}
 html{scroll-behavior:auto}
+.track{animation:none;width:auto}
+.marquee{overflow-x:auto}
 }
 </style>
 </head>
@@ -323,7 +379,7 @@ TURNAMEN MOBILE LEGEND SL S3
 <!-- BERANDA -->
 <div class="page" data-page="beranda">
 
-<section class="hero clip-cut">
+<section class="hero clip-cut" id="hero">
 <div class="blob"></div>
 <div class="tree" aria-hidden="true">🎄</div>
 <div class="heroin">
@@ -335,10 +391,22 @@ TURNAMEN MOBILE LEGEND SL S3
 
 <h2 class="glow">Mobile Legend<br><span class="gold">SL S3</span></h2>
 
+<p class="lead">
+8 tim, satu klasemen, satu juara. Fase liga BO3 di mana setiap tim bertemu semua lawan, lalu 4 tim teratas lanjut ke playoff double elimination hingga Grand Final BO7. Rayakan Natal di Land of Dawn! ❄️
+</p>
+
 <div class="row mt8">
 <a class="btn primary" href="#jadwal">Lihat Jadwal</a>
 <a class="btn ghost" href="#peraturan">Peraturan</a>
 </div>
+</div>
+</section>
+
+<!-- SPONSOR -->
+<section class="sponsor" id="sponsor" aria-label="Sponsor turnamen">
+<div class="splabel">SPONSOR</div>
+<div class="marquee">
+<div class="track" id="sponsor-track"></div>
 </div>
 </section>
 
@@ -559,6 +627,113 @@ Seluruh tim dan pemain wajib memahami serta mematuhi peraturan TURNAMEN MOBILE L
 </footer>
 
 <script>
+// ==========================================================
+// GAMBAR BANNER — EDIT DI SINI
+// GAMBAR : nama file atau URL gambar
+// MODE   : 'latar' = gambar di belakang tulisan
+//          'penuh' = hanya gambar (tulisan dan tombol hilang)
+// Kalau gambar tidak ditemukan, banner lama tetap tampil.
+// ==========================================================
+const GAMBAR='https://i.ibb.co/jkJ1Cf4Y/skin.jpg';
+const MODE='latar';
+
+(function(){
+if(!GAMBAR)return;
+const hero=document.getElementById('hero');
+const img=new Image();
+img.onload=()=>{
+if(MODE==='penuh'){
+img.className='heroimg';
+img.alt='Banner Turnamen Mobile Legend SL S3';
+hero.appendChild(img);
+}else{
+hero.style.setProperty('--gambar','url("'+img.src+'")');
+}
+hero.classList.add(MODE==='penuh'?'penuh':'latar');
+};
+img.src=GAMBAR;
+})();
+
+
+// ==========================================================
+// DAFTAR SPONSOR — EDIT DI SINI
+// nama : nama sponsor
+// logo : nama file gambar atau URL, contoh "sponsor1.png"
+//        (kalau kosong, tampil inisial)
+// link : website / Instagram sponsor (boleh kosong)
+// Tambah sponsor = salin satu baris, jangan lupa tanda koma.
+// ==========================================================
+const sponsors=[
+{nama:'Sponsor 1',logo:'',link:''},
+{nama:'Sponsor 2',logo:'',link:''},
+{nama:'Sponsor 3',logo:'',link:''}
+];
+
+const KECEPATAN=60; // piksel per detik, makin besar makin cepat
+
+(function(){
+const box=document.getElementById('sponsor');
+const track=document.getElementById('sponsor-track');
+if(!sponsors.length){box.hidden=true;return;}
+
+const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function buatItem(s){
+const el=document.createElement(s.link?'a':'div');
+el.className='spitem';
+if(s.link){el.href=s.link;el.target='_blank';el.rel='noopener sponsored';}
+
+const logo=document.createElement('span');
+logo.className='splogo';
+const inisial=s.nama.split(/\s+/).map(k=>k[0]).join('').slice(0,3).toUpperCase();
+
+if(s.logo){
+const img=document.createElement('img');
+img.src=s.logo;
+img.alt='Logo '+s.nama;
+img.onerror=()=>{logo.textContent=inisial;};
+logo.appendChild(img);
+}else{
+logo.textContent=inisial;
+}
+
+const nama=document.createElement('span');
+nama.className='spname';
+nama.textContent=s.nama;
+
+el.append(logo,nama);
+return el;
+}
+
+// Diulang supaya barisan tetap penuh walau sponsornya sedikit
+const ulang=diam?1:Math.ceil(9/sponsors.length);
+
+function buatGrup(){
+const g=document.createElement('div');
+g.className='spgroup';
+for(let i=0;i<ulang;i++)sponsors.forEach(s=>g.appendChild(buatItem(s)));
+return g;
+}
+
+const grup=buatGrup();
+track.appendChild(grup);
+if(diam)return;
+
+// Salinan kedua agar putarannya mulus tanpa putus
+const salinan=buatGrup();
+salinan.setAttribute('aria-hidden','true');
+salinan.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+track.appendChild(salinan);
+
+function aturKecepatan(){
+if(grup.offsetWidth)track.style.animationDuration=(grup.offsetWidth/KECEPATAN)+'s';
+}
+addEventListener('load',aturKecepatan);
+addEventListener('hashchange',()=>requestAnimationFrame(aturKecepatan));
+requestAnimationFrame(aturKecepatan);
+})();
+
+
 // NAVIGASI HALAMAN
 const pages=[...document.querySelectorAll('.page')];
 const links=[...document.querySelectorAll('nav a')];
